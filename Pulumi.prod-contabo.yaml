@@ -1,0 +1,17 @@
+config:
+  tct-iac:environment: prod
+  tct-iac:provider: contabo
+  tct-iac:allowedSshCidr: "0.0.0.0/0" # tighten to your IP/office range
+  tct-iac:contaboProductId: "V91" # verify against Contabo's current product list
+  tct-iac:contaboRegion: "EU"
+  tct-iac:contaboImageId: "replace-me" # Ubuntu 24.04 image UUID from GET /v1/compute/images
+  tct-iac:contaboPeriod: "1" # months - shortest available contract term
+  tct-iac:contaboSshSecretId: "replace-me" # upload your SSH key once via the Contabo panel/API first
+  tct-iac:contaboClientId:
+    secure: replace-with-pulumi-config-set-secret-output
+  tct-iac:contaboClientSecret:
+    secure: replace-with-pulumi-config-set-secret-output
+  tct-iac:contaboApiUser:
+    secure: replace-with-pulumi-config-set-secret-output
+  tct-iac:contaboApiPassword:
+    secure: replace-with-pulumi-config-set-secret-output
