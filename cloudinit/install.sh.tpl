@@ -33,7 +33,18 @@ fi
 
 # --- Base packages ----------------------------------------------------------
 apt-get update -y
-apt-get install -y curl ca-certificates
+apt-get install -y curl ca-certificates ufw
+
+# --- Host firewall ------------------------------------------------------------
+# Hetzner also has a cloud firewall (defense in depth); Contabo has no
+# equivalent, so this ufw config is the only firewall for Contabo boxes.
+ufw default deny incoming
+ufw default allow outgoing
+ufw allow from {{.AllowedSshCidr}} to any port 22 proto tcp
+ufw allow 80/tcp
+ufw allow 443/tcp
+ufw allow from {{.AllowedSshCidr}} to any port 3000 proto tcp
+ufw --force enable
 
 # --- Dokploy (installs Docker + Docker Swarm + Dokploy stack) ---------------
 # Idempotent: re-running on an existing box is safe and is how Dokploy upgrades itself.

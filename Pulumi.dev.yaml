@@ -1,5 +1,6 @@
 config:
   tct-iac:environment: dev
+  tct-iac:provider: hetzner # keep dev on Hetzner: hourly billing + instant destroy fits the disposable workflow
   tct-iac:serverType: cx22
   tct-iac:location: nbg1
   tct-iac:allowedSshCidr: "0.0.0.0/0" # tighten to your IP, e.g. 203.0.113.4/32
