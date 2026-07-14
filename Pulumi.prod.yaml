@@ -1,0 +1,8 @@
+config:
+  tct-iac:environment: prod
+  tct-iac:serverType: cpx31
+  tct-iac:location: nbg1
+  tct-iac:allowedSshCidr: "0.0.0.0/0" # tighten to your IP/office range
+  tct-iac:sshPublicKey: "ssh-ed25519 AAAA... replace-me"
+  tct-iac:dataVolumeGb: "50" # persistent volume for /etc/dokploy (survives server recreation)
+  tct-iac:useFloatingIp: "true" # stable IP for DNS records

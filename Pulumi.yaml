@@ -1,0 +1,3 @@
+name: tct-iac
+runtime: go
+description: Hetzner Cloud infrastructure for Dokploy (Next.js apps, Supabase, Directus)
