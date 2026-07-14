@@ -1,0 +1,36 @@
+name: dev-lifecycle
+
+# Manual, one-click spin-up/destroy of the *dev* stack only, so you can kill
+# it the moment you're done and stop paying for it. Prod is intentionally
+# not exposed here.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "up or destroy"
+        required: true
+        type: choice
+        options: [up, destroy]
+
+jobs:
+  dev:
+    runs-on: ubuntu-latest
+    environment: dev # add a required-reviewer rule on this GH Environment if you want a confirm step
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - run: go build ./...
+      - uses: pulumi/actions@v6
+        with:
+          command: ${{ github.event.inputs.action }}
+          stack-name: dev
+          yes: true
+        env:
+          PULUMI_BACKEND_URL: s3://${{ secrets.TCT_STATE_BUCKET }}?endpoint=${{ secrets.TCT_STATE_ENDPOINT }}&region=${{ secrets.TCT_STATE_REGION }}
+          PULUMI_CONFIG_PASSPHRASE: ${{ secrets.PULUMI_CONFIG_PASSPHRASE }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.TCT_STATE_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.TCT_STATE_SECRET_KEY }}
+          HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
